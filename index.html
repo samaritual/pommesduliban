@@ -53,14 +53,14 @@ body::after{content:"";position:fixed;inset:-50%;z-index:6;pointer-events:none;o
 nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:baseline;padding:22px clamp(18px,4vw,48px);color:var(--fg);transition:color .6s}
 nav .mark{font-family:var(--serif);font-size:22px;font-weight:400;text-decoration:none;letter-spacing:-.01em;font-variation-settings:"opsz" 72}
 nav .where{font-size:13px;letter-spacing:.04em;opacity:.7}
-.alt{position:fixed;right:clamp(14px,2.4vw,32px);top:50%;transform:translateY(-50%);z-index:10;height:38vh;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:13px;font-weight:500;letter-spacing:.06em;color:var(--fg);transition:color .6s}
+.alt{--pad:24px;position:fixed;right:clamp(14px,2.4vw,32px);top:50%;transform:translateY(-50%);z-index:10;height:38vh;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:13px;font-weight:500;letter-spacing:.06em;color:var(--fg);transition:color .6s}
 .alt i{position:absolute;right:5px;top:24px;bottom:24px;width:2px;background:currentColor;opacity:.75}
 .alt b{position:absolute;right:0;width:12px;height:12px;border-radius:50%;background:#D2382E;box-shadow:0 0 0 3px rgba(255,255,255,.55);transition:bottom .2s linear}
 .alt span{padding:2px 22px 2px 8px;border-radius:999px;background:color-mix(in srgb,var(--fg) 12%,transparent);backdrop-filter:blur(6px)}
-@media (max-width:640px){.alt{display:none}nav .where{display:none}}
+@media (max-width:640px){nav .where{display:none}.alt{--pad:58px;right:4px;height:40vh;font-size:10px}.alt span{writing-mode:vertical-rl;padding:6px 1px;margin-right:-1px;background:none;backdrop-filter:none;text-shadow:0 0 6px var(--mist)}body.night .alt span{text-shadow:0 0 6px #000}.alt i{right:5px;top:var(--pad);bottom:var(--pad)}.alt b{width:10px;height:10px;right:1px}}
 </style>
 <nav><a class="mark" href="#top">Pommes du Liban</a><span class="where">The Aïn El-Haffé estate · Chatine, Lebanon</span></nav>
-<div class="alt" aria-hidden="true"><span>1,700 m</span><i></i><b id="altdot" style="bottom:24px"></b><span>the valley</span></div>
+<div class="alt" aria-hidden="true"><span>1,700 m</span><i></i><b id="altdot" style="bottom:var(--pad)"></b><span>the valley</span></div>
 
 <style>
 .hero{min-height:100vh;background:linear-gradient(180deg,#EFEBE0 0%,#E2E2D8 42%,#9AA69F 62%,#2C3931 80%,var(--night) 92%);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto 1fr;padding:110px clamp(18px,4vw,48px) 26vh;gap:0 20px}
@@ -229,9 +229,9 @@ blockquote cite{display:block;font:400 13px var(--sans);font-style:normal;color:
   <div class="ink" data-depth="-.06" aria-hidden="true"></div>
   <div class="txt">
     <h2 class="serif">Red, yellow, green, <em>one hillside</em></h2>
-    <p>Each variety ripens in its own time, and the picking follows them tree by tree, bucket by bucket.</p>
+    <p>Each variety ripens in its own time, and the picking follows them tree by tree, crate by crate.</p>
   </div>
-  <figure class="plate p1" data-depth=".07"><img src="img/buckets.jpg" alt="Buckets of freshly picked red, yellow and green apples" loading="lazy"><figcaption class="cap">The day’s picking.</figcaption></figure>
+  <figure class="plate p1" data-depth=".07"><img src="img/crates.jpg" alt="Illustration of crates filled with red, green and yellow apples on the orchard floor" loading="lazy"></figure>
   <figure class="plate p3" data-depth=".09"><img src="img/green.jpg" alt="Green apples ripening on a young tree in summer light" loading="lazy"><figcaption class="cap">The green ones, still ripening.</figcaption></figure>
 </section>
 
@@ -332,7 +332,7 @@ function scrollWork(){
   let k=cl((p-.5)/.14,0,1);k=k*k*(3-2*k);const A=[20,29,23],B=[237,238,234];pin.style.backgroundColor=`rgb(${A.map((a,i)=>Math.round(a+(B[i]-a)*k)).join(',')})`;
   document.getElementById('bgv').style.opacity=(.6*cl(p/.12,0,1)*(1-k)).toFixed(3);
   const fr=foot.getBoundingClientRect();document.body.classList.toggle('night',(pr.top<vh*.75&&pr.bottom>vh*.5&&p<.57)||fr.top<vh*.5||[...document.querySelectorAll('.pause')].some(e=>{const r=e.getBoundingClientRect();return r.top<60&&r.bottom>60}));
-  const top=cen.offsetTop-vh*.4;const ap=cl(scrollY/Math.max(1,top),0,1);dot.style.bottom=`calc(24px + ${ap.toFixed(3)} * (100% - 60px))`;
+  const top=cen.offsetTop-vh*.4;const ap=cl(scrollY/Math.max(1,top),0,1);dot.style.bottom=`calc(var(--pad) + ${ap.toFixed(3)} * (100% - 2*var(--pad) - 12px))`;
 }
 addEventListener('scroll',scrollWork,{passive:true});scrollWork();D=Dt;
 
