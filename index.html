@@ -53,20 +53,20 @@ body::after{content:"";position:fixed;inset:-50%;z-index:6;pointer-events:none;o
 nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:baseline;padding:22px clamp(18px,4vw,48px);color:var(--fg);transition:color .6s}
 nav .mark{font-family:var(--serif);font-size:22px;font-weight:400;text-decoration:none;letter-spacing:-.01em;font-variation-settings:"opsz" 72}
 nav .where{font-size:13px;letter-spacing:.04em;opacity:.7}
-.alt{position:fixed;right:clamp(14px,2.4vw,32px);top:50%;transform:translateY(-50%);z-index:10;height:34vh;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:11px;letter-spacing:.08em;color:var(--fg);transition:color .6s}
-.alt i{position:absolute;right:3px;top:18px;bottom:18px;width:1px;background:currentColor;opacity:.35}
-.alt b{position:absolute;right:0;width:7px;height:7px;border-radius:50%;background:#D2382E;transition:bottom .2s linear}
-.alt span{padding-right:14px;opacity:.7}
+.alt{position:fixed;right:clamp(14px,2.4vw,32px);top:50%;transform:translateY(-50%);z-index:10;height:38vh;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:13px;font-weight:500;letter-spacing:.06em;color:var(--fg);transition:color .6s}
+.alt i{position:absolute;right:5px;top:24px;bottom:24px;width:2px;background:currentColor;opacity:.75}
+.alt b{position:absolute;right:0;width:12px;height:12px;border-radius:50%;background:#D2382E;box-shadow:0 0 0 3px rgba(255,255,255,.55);transition:bottom .2s linear}
+.alt span{padding:2px 22px 2px 8px;border-radius:999px;background:color-mix(in srgb,var(--fg) 12%,transparent);backdrop-filter:blur(6px)}
 @media (max-width:640px){.alt{display:none}nav .where{display:none}}
 </style>
 <nav><a class="mark" href="#top">Pommes du Liban</a><span class="where">The Aïn El-Haffé estate · Tannourine, Lebanon</span></nav>
-<div class="alt" aria-hidden="true"><span>1,700 m</span><i></i><b id="altdot" style="bottom:18px"></b><span>the valley</span></div>
+<div class="alt" aria-hidden="true"><span>1,700 m</span><i></i><b id="altdot" style="bottom:24px"></b><span>the valley</span></div>
 
 <style>
 .hero{min-height:100vh;background:var(--night);color:#ECE8DC;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;padding:110px clamp(18px,4vw,48px) 60px;gap:0 20px}
-.hero .ink,footer .ink{opacity:1;z-index:2;background:radial-gradient(ellipse 30% 37% at 66% 61%,#C4281F 98%,#EFE7D2 100%);filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
-.hero .ink{width:min(36vw,560px);aspect-ratio:951/781;left:-3vw;top:-1vh;rotate:-6deg;--m:url(img/ink-apple.webp)}
-.hero .hand{position:static;grid-column:10/13;grid-row:1;align-self:end;margin-bottom:9vh;color:#E9A59C}
+.hero .ink,footer .ink{opacity:1;z-index:2;background:#EFE7D2;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+.hero .ink{width:min(26vw,400px);aspect-ratio:951/781;left:-4vw;top:100px;rotate:-6deg;--m:url(img/ink-apple.webp)}
+.hero .hand{position:static;grid-column:10/13;grid-row:1;align-self:end;margin-bottom:9vh;color:#EFE7D2}
 .hero .plate{grid-column:6/12;grid-row:1;height:min(84vh,860px);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
 .hero .plate img{width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:sepia(.4) contrast(1.06);transform:scale(1.08);animation:breathe 26s ease-in-out infinite alternate}
 @keyframes breathe{to{transform:scale(1.16) translateY(-1.5%)}}
@@ -81,7 +81,7 @@ nav .where{font-size:13px;letter-spacing:.04em;opacity:.7}
  .hero .txt{grid-column:1;grid-row:2;padding-bottom:0;margin-top:-18vh}
  .hero h1 em{padding-left:.4em}
  .hero .hand{grid-column:1;grid-row:1;align-self:start;justify-self:end;margin:8px 0 0}
- .hero .ink{width:44vw;left:-7vw;top:56px}
+ .hero .ink{width:40vw;left:-8vw;top:88px}
 }
 </style>
 <header class="hero" id="top" data-fog=".62">
@@ -138,13 +138,13 @@ figcaption{margin-top:10px}
   </div>
   <div class="stack">
     <figure class="plate a" data-depth=".10"><img src="img/tree.jpg" alt="Apple tree heavy with dark red fruit against a blue sky" loading="lazy"><figcaption class="cap">Late summer, the branches bend.</figcaption></figure>
-    <figure class="plate b" data-depth="-.14"><img src="img/branch.jpg" alt="A cluster of red apples on a cut branch, garden gloves beside it" loading="lazy"><figcaption class="cap">Cut from the branch.</figcaption></figure>
+    <figure class="plate b" data-depth="-.14"><img src="img/loaded.jpg" alt="An old apple tree loaded with red fruit at dusk" loading="lazy"><figcaption class="cap">The old trees, before picking.</figcaption></figure>
   </div>
 </section>
 
 <style>
 .century{background:var(--paper);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;padding:20vh clamp(18px,4vw,48px) 16vh;align-items:center}
-.century .ink{width:min(60vw,820px);aspect-ratio:951/781;right:-20vw;top:8vh;rotate:10deg;opacity:.17;background:radial-gradient(ellipse 30% 37% at 66% 61%,#C4281F 98%,#24321F 100%);--m:url(img/ink-apple.webp)}
+.century .ink{width:min(60vw,820px);aspect-ratio:951/781;right:-20vw;top:8vh;rotate:10deg;opacity:.13;--m:url(img/ink-apple.webp)}
 .founders{grid-column:1/7;position:relative}
 .founders img{filter:sepia(.35) contrast(1.05)}
 .founders .hand{right:2%;top:-64px}
@@ -178,16 +178,18 @@ blockquote cite{display:block;font:400 13px var(--sans);font-style:normal;color:
 .spring .ink{width:min(64vw,860px);aspect-ratio:1440/1605;right:-14vw;top:2vh;rotate:8deg;--m:url(img/ink-branch-a.webp)}
 .spring .s1{grid-column:2/6}.spring .s2{grid-column:6/9;margin-top:30vh}
 .spring .txt{grid-column:9/12;align-self:start;margin-top:6vh}
-.spring img{aspect-ratio:9/15.5;object-fit:cover}
+.spring video{display:block;width:100%;aspect-ratio:9/15.5;object-fit:cover;box-shadow:0 40px 80px -40px rgba(20,30,20,.45)}
+.spring .s2{position:relative}.spring .s2 img{aspect-ratio:3/4;object-fit:cover}
+.spring .s2 .hand{left:6%;top:-44px}
 @media (max-width:820px){.spring{grid-template-columns:1fr 1fr;padding:12vh 20px}.spring .txt{grid-column:1/3;grid-row:1;margin:0 0 30px}.spring .s1{grid-column:1}.spring .s2{grid-column:2;margin-top:20vw}}
 </style>
 <section class="spring" id="spring" data-fog=".12">
   <div class="ink" data-depth=".1" aria-hidden="true"></div>
-  <figure class="plate s1" data-depth=".08"><img src="img/blossom-valley.jpg" alt="Apple blossom on a branch above the Tannourine valley, under a clear blue sky" loading="lazy"><figcaption class="cap">April, over the valley.</figcaption></figure>
-  <figure class="plate s2" data-depth="-.1"><img src="img/blossom.jpg" alt="Pink and white apple blossom with the orchard rows behind" loading="lazy"></figure>
+  <figure class="plate s1" data-depth=".08"><video src="img/blossom.mp4" poster="img/blossom-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Film of apple blossom moving in the wind, panning to the Tannourine valley below"></video><figcaption class="cap">April, over the valley.</figcaption></figure>
+  <figure class="plate s2" data-depth="-.1"><img src="img/generations.jpg" alt="Our father, in a hat, showing a blossoming apple tree to his young grandson, seen from behind" loading="lazy"><span class="hand">passing it on</span><figcaption class="cap">Our father and his grandson, among the blossom.</figcaption></figure>
   <div class="txt">
     <h2 class="serif">Every spring, <em>it begins again</em></h2>
-    <p>The same trees flower over the same valley, and the bees come up for the blossom. What our grandparents planted is still deciding what next autumn tastes like.</p>
+    <p>The same trees flower over the same valley, and the bees come up for the blossom. What our grandparents planted, our father now shows to his grandson.</p>
   </div>
 </section>
 
@@ -210,7 +212,7 @@ blockquote cite{display:block;font:400 13px var(--sans);font-style:normal;color:
     <p>Each variety ripens in its own time, and the picking follows them tree by tree, bucket by bucket. What the trees let go in autumn goes back into the ground.</p>
   </div>
   <figure class="plate p1" data-depth=".07"><img src="img/buckets.jpg" alt="Buckets of freshly picked red, yellow and green apples" loading="lazy"><figcaption class="cap">The day’s picking.</figcaption></figure>
-  <figure class="plate p3" data-depth=".09"><img src="img/orchard-path.jpg" alt="Autumn path through the orchard beside an old dry-stone wall" loading="lazy"><figcaption class="cap">The old wall, October.</figcaption></figure>
+  <figure class="plate p3" data-depth=".09"><img src="img/green.jpg" alt="Green apples ripening on a young tree in summer light" loading="lazy"><figcaption class="cap">The green ones, still ripening.</figcaption></figure>
   <figure class="plate p2" data-depth="-.05"><img src="img/fallen.jpg" alt="Red apples lying among yellow autumn leaves on the orchard floor" loading="lazy"><figcaption class="cap">Autumn, under the trees.</figcaption></figure>
 </section>
 
@@ -246,7 +248,7 @@ footer .fine{opacity:.6}
     <p class="big serif">Le verger<br>au-dessus des nuages</p>
     <p class="trade">For shops, restaurants and exporters: wholesale, commercial enquiries and harvest-season orders go to Joe.</p>
     <div class="row">
-      <span>Joe Younes, Head of Harvest · <a href="https://wa.me/9613622375">WhatsApp +961 3 622 375</a> · <a href="mailto:joe@ainelhaffe.com">joe@ainelhaffe.com</a></span>
+      <span>Joe Younes, Head of Harvest · <a href="#" id="wa" role="button">Message on WhatsApp</a> · <a href="mailto:joe@ainelhaffe.com">joe@ainelhaffe.com</a></span>
       <span class="fine">The Aïn El-Haffé estate · Tannourine, 1,700 m · Since 1926 · Product of Lebanon</span>
     </div>
   </div>
@@ -306,10 +308,11 @@ function scrollWork(){
   let k=cl((p-.5)/.14,0,1);k=k*k*(3-2*k);const A=[20,29,23],B=[237,238,234];pin.style.backgroundColor=`rgb(${A.map((a,i)=>Math.round(a+(B[i]-a)*k)).join(',')})`;
   document.getElementById('bgv').style.opacity=(.6*cl(p/.12,0,1)*(1-k)).toFixed(3);
   const fr=foot.getBoundingClientRect();document.body.classList.toggle('night',(pr.bottom>vh*.5&&p<.57)||fr.top<vh*.5);
-  const top=cen.offsetTop-vh*.4;const ap=cl(scrollY/Math.max(1,top),0,1);dot.style.bottom=`calc(18px + ${ap.toFixed(3)} * (100% - 43px))`;
+  const top=cen.offsetTop-vh*.4;const ap=cl(scrollY/Math.max(1,top),0,1);dot.style.bottom=`calc(24px + ${ap.toFixed(3)} * (100% - 60px))`;
 }
 addEventListener('scroll',scrollWork,{passive:true});scrollWork();D=Dt;
 
+const wa=document.getElementById('wa');wa.addEventListener('click',e=>{if(wa.dataset.open)return;e.preventDefault();const n=['961','3','622','375'];wa.href='https://wa.me/'+n.join('');wa.textContent='WhatsApp +'+n.join(' ');wa.target='_blank';wa.rel='noopener';wa.dataset.open='1'});
 let t0=performance.now();
 function frame(now){
   D+=(Dt-D)*.04;
