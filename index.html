@@ -43,7 +43,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:6;pointer-events:none;o
 .cssfog{display:none;position:fixed;left:0;bottom:0;width:300%;height:60vh;z-index:1;pointer-events:none;background:url(img/fog-a.webp) repeat-x;background-size:auto 100%;animation:drift 120s linear infinite}
 .nofog .cssfog{display:block}
 @keyframes drift{to{transform:translateX(-2400px)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pl{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -60,7 +60,7 @@ nav .where{font-size:13px;letter-spacing:.04em;opacity:.7}
 .alt span{padding:2px 22px 2px 8px;border-radius:999px;background:color-mix(in srgb,var(--fg) 12%,transparent);backdrop-filter:blur(6px)}
 @media (max-width:640px){nav .where{display:none}.alt{--pad:58px;right:4px;height:40vh;font-size:10px}.alt span{writing-mode:vertical-rl;padding:6px 1px;margin-right:-1px;background:none;backdrop-filter:none;text-shadow:0 0 6px var(--mist)}body.night .alt span{text-shadow:0 0 6px #000}.alt i{right:5px;top:var(--pad);bottom:var(--pad)}.alt b{width:10px;height:10px;right:1px}}
 </style>
-<nav><a class="mark" href="#top">Pommes du Liban</a><span class="where">The Aïn El-Haffé estate · Chatine, Lebanon</span></nav>
+<nav><a class="mark" href="#top">Pommes du Liban</a><span class="where"><a href="#varieties" style="text-decoration:none;border-bottom:1px solid currentColor;margin-right:22px">The apples</a>The Aïn El-Haffé estate · Chatine, Lebanon</span></nav>
 <div class="alt" aria-hidden="true"><span>1,700 m</span><i></i><b id="altdot" style="bottom:var(--pad)"></b><span>the valley</span></div>
 
 <style>
@@ -237,6 +237,97 @@ blockquote cite{display:block;font:400 13px var(--sans);font-style:normal;color:
   <figure class="plate p3" data-depth=".09"><img src="img/green.jpg" alt="Green apples ripening on a young tree in summer light" loading="lazy"><figcaption class="cap">The green ones, still ripening.</figcaption></figure>
 </section>
 
+<style>
+.var{background:var(--paper);padding:18vh clamp(18px,4vw,48px) 16vh}
+.var header{max-width:760px;margin:0 0 8vh 8.33%}
+.var header p{max-width:34em}
+.plates{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(18px,4vw,48px);padding:10px clamp(18px,4vw,48px) 30px;margin:0 calc(-1*clamp(18px,4vw,48px));scrollbar-width:none;position:relative;z-index:2}
+.plates::-webkit-scrollbar{display:none}
+.var .nav{display:flex;gap:10px;margin-top:22px}
+.var .nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--cedar);background:transparent;color:var(--cedar);font:400 20px var(--sans);cursor:pointer}
+.var .nav button:hover{background:var(--cedar);color:var(--paper)}
+.var .nav button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.pl{flex:0 0 min(82vw,400px);min-width:0;scroll-snap-align:start;position:relative;z-index:2;background:#F7F1E3;border:1px solid rgba(60,40,20,.22);outline:1px solid rgba(60,40,20,.12);outline-offset:-9px;padding:30px 30px 34px;opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s}
+.pl.in{opacity:1;transform:none}
+.pl .no{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--stone);text-align:right}
+.pl .fig{position:relative;aspect-ratio:3/4;margin:2px 0 40px}
+.pl .fig img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.pl .hand{left:-2%;top:101%;font-size:15px;rotate:-4deg;white-space:nowrap}
+.pl h3{font-size:30px;line-height:1.05;letter-spacing:-.015em;color:var(--cedar)}
+.pl .lat{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--stone);margin:4px 0 14px}
+.pl .lat span{font-style:normal}
+.pl p{font-size:15.5px;line-height:1.55}
+.pl dl{margin-top:16px;padding-top:14px;border-top:1px solid rgba(60,40,20,.2);display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14.5px}
+.pl dt{color:var(--stone)}
+.var .ask{max-width:1240px;margin:7vh auto 0;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.var .ask p{font-size:17px;max-width:36em}
+.var .ask a{text-decoration:none;padding:14px 26px;border:1px solid var(--cedar);border-radius:999px;font-size:14px;letter-spacing:.06em;color:var(--cedar)}
+.var .ask a:hover{background:var(--cedar);color:var(--paper)}
+@media (max-width:620px){.var header{margin-left:0}}
+</style>
+<section class="var" id="varieties" data-fog=".14">
+  <header class="txt">
+    <h2 class="serif">What grows <em>on the estate</em></h2>
+    <p>Six varieties at present, each with its own history and its own week on the trees.</p>
+    <div class="nav"><button type="button" id="plPrev" aria-label="Previous variety">←</button><button type="button" id="plNext" aria-label="Next variety">→</button></div>
+  </header>
+  <div class="plates" id="plates" tabindex="0" aria-label="Apple varieties, scroll sideways">
+    <article class="pl rise">
+      <div class="no">Pl. I</div>
+      <div class="fig"><img src="img/plate-starking.webp" alt="Botanical-style illustration of Starking Double Red: two deep red apples on a branch with a cut slice" loading="lazy"><span class="hand">the dark one</span></div>
+      <h3 class="serif">Starking Double Red</h3>
+      <div class="lat">Malus domestica <span>‘Starking’</span></div>
+      <p>A deep-red sport of Red Delicious. The first Delicious was a chance seedling on Jesse Hiatt’s farm in Iowa in the 1870s. Starking, its darker child, turned up on a single branch in New Jersey in 1921.</p>
+      <dl><dt>Character</dt><dd>Sweet and mild, low in acid, with thick dark skin.</dd><dt>Best for</dt><dd>Eating fresh</dd></dl>
+    </article>
+    <article class="pl rise">
+      <div class="no">Pl. II</div>
+      <div class="fig"><img src="img/plate-golden.webp" alt="Botanical-style illustration of Golden Delicious: a golden apple with a red flush, a halved apple and blossom" loading="lazy"><span class="hand">bruises easily, pick gently</span></div>
+      <h3 class="serif">Golden Delicious</h3>
+      <div class="lat">Malus domestica <span>‘Golden Delicious’</span></div>
+      <p>Found as a chance seedling on the Mullins farm in Clay County, West Virginia, around 1890. No relation to Red Delicious, despite the name.</p>
+      <dl><dt>Character</dt><dd>Honeyed, soft-crisp, thin-skinned.</dd><dt>Best for</dt><dd>Eating, baking, juice</dd></dl>
+    </article>
+    <article class="pl rise">
+      <div class="no">Pl. III</div>
+      <div class="fig"><img src="img/plate-gala.webp" alt="Botanical-style illustration of Gala: a red striped apple with blossom and a halved apple" loading="lazy"><span class="hand">first to ripen</span></div>
+      <h3 class="serif">Gala</h3>
+      <div class="lat">Malus domestica <span>‘Gala’</span></div>
+      <p>Bred in New Zealand by J.H. Kidd in the 1930s from Kidd’s Orange Red and Golden Delicious, and named Gala in 1965.</p>
+      <dl><dt>Character</dt><dd>Sweet and light, red stripes over yellow.</dd><dt>Best for</dt><dd>Eating fresh</dd></dl>
+    </article>
+    <article class="pl rise">
+      <div class="no">Pl. IV</div>
+      <div class="fig"><img src="img/plate-pinklady.webp" alt="Botanical-style illustration of Pink Lady: two red and yellow apples on a branch with a halved apple" loading="lazy"><span class="hand">last off the tree</span></div>
+      <h3 class="serif">Pink Lady</h3>
+      <div class="lat">Malus domestica <span>‘Cripps Pink’</span></div>
+      <p>The apple itself is Cripps Pink, bred by John Cripps in Western Australia from Lady Williams and Golden Delicious in 1973. Pink Lady is its trade name.</p>
+      <dl><dt>Character</dt><dd>Sharp first, then sweet. Very firm, and it keeps for months.</dd><dt>Best for</dt><dd>Eating fresh, keeping</dd></dl>
+    </article>
+    <article class="pl rise">
+      <div class="no">Pl. V</div>
+      <div class="fig"><img src="img/plate-granny.webp" alt="Botanical-style illustration of Granny Smith: two green apples on a branch with blossom and a halved apple" loading="lazy"><span class="hand">the one for the pie</span></div>
+      <h3 class="serif">Granny Smith</h3>
+      <div class="lat">Malus domestica <span>‘Granny Smith’</span></div>
+      <p>A chance seedling that Maria Ann Smith found in her garden near Sydney, Australia, in 1868.</p>
+      <dl><dt>Character</dt><dd>Tart, hard and bright green. Holds its shape when cooked.</dd><dt>Best for</dt><dd>Cooking, eating</dd></dl>
+    </article>
+    <article class="pl rise">
+      <div class="no">Pl. VI</div>
+      <div class="fig"><img src="img/plate-honeycrisp.webp" alt="Botanical-style illustration of Honeycrisp: two mottled red apples on a branch with a halved apple" loading="lazy"><span class="hand">the loud one</span></div>
+      <h3 class="serif">Honeycrisp</h3>
+      <div class="lat">Malus domestica <span>‘Honeycrisp’</span></div>
+      <p>Bred at the University of Minnesota from a cross made in 1960, and released in 1991.</p>
+      <dl><dt>Character</dt><dd>Very crisp and juicy, sweet with a little acid.</dd><dt>Best for</dt><dd>Eating fresh</dd></dl>
+    </article>
+  </div>
+  <div class="ask">
+    <p>For shops, restaurants and exporters: Joe can tell you which varieties are available, in what quantity, and when each is picked.</p>
+    <a href="#contact">Ask about availability</a>
+  </div>
+  <p class="cap" style="max-width:1240px;margin:22px auto 0;position:relative;z-index:2">Illustrations made for the estate, 2026.</p>
+</section>
+
 <section class="pause" data-fog=".45" style="--pos:center 62%">
   <div class="plate" data-depth="-.12"><img src="img/fallen.jpg" alt="Red apples lying among yellow autumn leaves on the orchard floor" loading="lazy"></div>
   <p class="txt serif">What the trees let go <em>goes back into the ground.</em></p>
@@ -273,7 +364,7 @@ footer a{text-decoration:none;border-bottom:1px solid rgba(236,232,220,.4)}
 footer a:hover{color:#E8958F;border-color:#E8958F}
 footer .fine{opacity:.6}
 </style>
-<footer data-fog=".6">
+<footer id="contact" data-fog=".6">
   <div class="ink" data-depth=".08" aria-hidden="true"></div>
   <div class="txt">
     <p class="big serif">Le verger<br>au-dessus des nuages</p>
@@ -345,6 +436,8 @@ addEventListener('scroll',scrollWork,{passive:true});scrollWork();D=Dt;
 
 const wa=document.getElementById('wa');wa.addEventListener('click',e=>{if(wa.dataset.open)return;e.preventDefault();const n=['961','3','622','375'];wa.href='https://wa.me/'+n.join('');wa.textContent='WhatsApp +'+n.join(' ');wa.target='_blank';wa.rel='noopener';wa.dataset.open='1'});
 const fl=document.querySelector('link[rel=icon]'),fs=['favicon.png','favicon-g.png','favicon-y.png'];let fi=0;if(!reduce)setInterval(()=>{fi=(fi+1)%3;fl.href=fs[fi]},4000);
+if('IntersectionObserver' in window){const po=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');po.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.pl').forEach(e=>po.observe(e))}else document.querySelectorAll('.pl').forEach(e=>e.classList.add('in'));
+const plc=document.getElementById('plates'),plStep=d=>{const c=plc.querySelector('.pl');plc.scrollBy({left:d*(c.getBoundingClientRect().width+26),behavior:reduce?'auto':'smooth'})};document.getElementById('plPrev').addEventListener('click',()=>plStep(-1));document.getElementById('plNext').addEventListener('click',()=>plStep(1));plc.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();plStep(1)}else if(e.key==='ArrowLeft'){e.preventDefault();plStep(-1)}});
 let t0=performance.now();
 function frame(now){
   D+=(Dt-D)*.04;
